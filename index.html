@@ -1,30 +1,30 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Киселёвск: Mini GTA v22</title>
+<title>Киселёвск: Mini GTA v23</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--cash:#8ef0a2;--ink:#f4efe4;--panel:rgba(20,21,28,.74)}
 html,body{margin:0;height:100%;background:#14151c;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
-#money{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 10px);font:22px/1 "Rubik Mono One",Impact,sans-serif;color:var(--cash);text-shadow:0 2px 0 rgba(0,0,0,.6)}
-#bars{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 42px);width:150px}
+#money{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 10px);font:22px/1 "Rubik Mono One",Impact,sans-serif;color:var(--cash);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#bars{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 42px);width:150px}
 #bars b{display:block;height:8px;border-radius:4px;background:rgba(0,0,0,.5);margin-bottom:4px;overflow:hidden}
 #bars i{display:block;height:100%;width:100%}
 #hp{background:#e5484d}#ar{background:#4a8bff}
-#gbtn{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 74px);font:600 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:6px 10px}
-#mbtn{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 108px);font:600 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:6px 10px}
-#jbtn{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 142px);font:600 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:6px 10px}
-#bagbtn,#pausebtn{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:4;font:700 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:7px 10px}#pausebtn{top:calc(env(safe-area-inset-top,0px) + 108px)}
+#gbtn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 74px);font:600 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:6px 10px}
+#mbtn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 108px);font:600 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:6px 10px}
+#jbtn{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 142px);font:600 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:6px 10px}
+#bagbtn,#pausebtn{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 72px);z-index:4;font:700 13px system-ui;background:var(--panel);color:var(--ink);border:0;border-radius:8px;padding:7px 10px}#pausebtn{top:calc(env(safe-area-inset-top,0px) + 108px)}
 #lvl{font-size:12px;font-weight:800;color:#ffd23f}
 #cutskip{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:9;display:none;font:700 15px system-ui;background:rgba(20,21,28,.82);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 16px}
 #qst{font-size:12px;font-weight:700;margin-top:2px;max-width:46vw}
-#top{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 8px);text-align:right;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#top{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 8px);text-align:right;text-shadow:0 2px 0 rgba(0,0,0,.6)}
 #stars{font-size:24px;letter-spacing:2px;color:#444a5a}
 #stars.on{color:#ffd23f}
 #wpn{font-size:15px;font-weight:700;margin-top:2px}
 #loc{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);font-size:13px;font-weight:700;background:var(--panel);padding:5px 12px;border-radius:999px;white-space:nowrap}
-#hint{position:fixed;left:14px;bottom:12px;font-size:12px;line-height:1.5;background:var(--panel);padding:7px 10px;border-radius:8px}
+#hint{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);bottom:12px;font-size:12px;line-height:1.5;background:var(--panel);padding:7px 10px;border-radius:8px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 44px);background:var(--panel);padding:6px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:normal;max-width:86vw;text-align:center}
 #prompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);background:var(--panel);padding:7px 14px;border-radius:999px;font-size:14px;display:none;white-space:nowrap;pointer-events:none}
 #dead{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(60,0,0,.55);text-align:center;z-index:6}
@@ -110,7 +110,7 @@ body.ls #pad,body.ls #joy,body.ls #hint,body.ls #gbtn,body.ls #mbtn,body.ls #bar
 <button id="cutskip">Пропустить ⏭</button><div id="toast"></div><div id="prompt"></div>
 <div id="dead"><h1>ТЫ ПОГИБ</h1><div id="dmsg">E или тап — очнуться в больнице (−$5,000)</div></div>
 <div id="shop"></div><div id="pauseveil"><div class="box"><h2>ПАУЗА</h2><button id="resume">▶ Продолжить</button><button id="saveNow">💾 Сохранить игру</button><button id="slotsp">📂 Сохранения (слоты)</button><button id="resetSave">🗑 Сбросить сохранение</button><button id="backTitle">🏠 В главное меню</button></div></div>
-<div id="start"><div class="box"><h1>КИСЕЛЁВСК</h1><div class="sub">Mini GTA · v22 — Интро и имя героя</div><button id="play">▶ Играть</button><button id="slotsb">📂 Сохранения</button><button id="logb">📜 Список обновлений</button><div id="logv"></div></div></div>
+<div id="start"><div class="box"><h1>КИСЕЛЁВСК</h1><div class="sub">Mini GTA · v23 — Полный экран</div><button id="play">▶ Играть</button><button id="slotsb">📂 Сохранения</button><button id="logb">📜 Список обновлений</button><div id="logv"></div></div></div>
 <div id="rot"><div style="font-size:48px">🔄</div>Поверни телефон горизонтально</div>
 <div id="joy"><i id="knob"></i></div>
 <div id="pad"><button data-k="KeyQ" style="grid-area:q">🔫</button><button data-k="KeyG" style="grid-area:g">🚀</button><button class="f" data-k="Fire" style="grid-area:f">💥</button><button class="e" data-k="KeyE" style="grid-area:e">E</button></div>
@@ -823,7 +823,7 @@ function drawHeli(c){g.save();g.translate(c.x,c.y);
  g.rotate(c.a);g.fillStyle='#4b5563';g.fillRect(-46,-3,34,6);g.fillRect(-48,-9,5,12);
  g.fillStyle='#2d6a8f';g.beginPath();g.ellipse(0,0,24,14,0,0,6.3);g.fill();g.fillStyle='rgba(200,235,255,.8)';g.beginPath();g.ellipse(9,0,9,9,0,0,6.3);g.fill();
  g.rotate(c.rot);g.strokeStyle='rgba(20,20,20,.65)';g.lineWidth=4;g.beginPath();g.moveTo(-62,0);g.lineTo(62,0);g.moveTo(0,-62);g.lineTo(0,62);g.stroke();g.restore()}
-function drawPlayer(x,y,a){const colors=['#ff7a45','#3978cf','#3d985b','#8b55b5'];g.save();g.translate(x,y);g.rotate(a);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(-1,5,12,8,0,0,6.3);g.fill();g.fillStyle='#252a34';g.fillRect(-8,-5,6,13);g.fillRect(3,-5,6,13);g.fillStyle=colors[outfit]||colors[0];rr(-9,-8,18,17,5);g.fill();g.fillStyle='#e9c9a6';g.beginPath();g.arc(4,-11,6,0,6.3);g.fill();g.fillStyle='#3a2a20';g.beginPath();g.arc(4,-13,6,Math.PI,6.3);g.fill();g.fillStyle='#9b7049';g.fillRect(-12,-5,5,10);g.fillStyle='#5a4636';g.fillRect(-13,-3,6,9);g.restore()}
+function drawPlayer(x,y,a){const colors=['#ff7a45','#3978cf','#3d985b','#8b55b5'];const cxa=Math.cos(a);if(cxa<-.15)drawPlayer.f=-1;else if(cxa>.15)drawPlayer.f=1;g.save();g.translate(x,y);g.scale(drawPlayer.f||1,1);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(-1,5,12,8,0,0,6.3);g.fill();g.fillStyle='#252a34';g.fillRect(-8,-5,6,13);g.fillRect(3,-5,6,13);g.fillStyle=colors[outfit]||colors[0];rr(-9,-8,18,17,5);g.fill();g.fillStyle='#e9c9a6';g.beginPath();g.arc(4,-11,6,0,6.3);g.fill();g.fillStyle='#3a2a20';g.beginPath();g.arc(4,-13,6,Math.PI,6.3);g.fill();g.fillStyle='#9b7049';g.fillRect(-12,-5,5,10);g.fillStyle='#5a4636';g.fillRect(-13,-3,6,9);g.restore()}
 function drawMan(x,y,a,body,r){g.fillStyle=body;g.beginPath();g.arc(x,y,r,0,6.3);g.fill();g.fillStyle='#e9c9a6';g.beginPath();g.arc(x+Math.cos(a)*r*.35,y+Math.sin(a)*r*.35,r*.55,0,6.3);g.fill()}
 function lbl(t,x,y,s){g.font='700 '+(s||13)+'px system-ui';g.textAlign='center';g.fillStyle='rgba(255,255,255,.88)';g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=3;g.strokeText(t,x,y);g.fillText(t,x,y)}
 function drawBlock(k){if(k.t==='sea')return drawSea();const L=k.lot,cx=L.x+L.w/2,cy=L.y+L.h/2;
@@ -910,6 +910,10 @@ function overlay(dt,snow){
  if(mapOn&&!IN)drawMap()}
 // ======== v7: меню, питомцы, события, день/ночь, ёлка, миньоны, липсинг ========
 const LOG=[
+ {v:'v23 · Полный экран и поворот героя',d:'9 декабря 2026',t:[
+  'Герой больше не переворачивается вверх ногами: при ходьбе влево модель зеркалится, а не поворачивается на 180°',
+  'Интерфейс (деньги, кнопки, джойстик) отступает от выреза камеры и от краёв экрана',
+  'Для APK: полноэкранный режим без обрезанной полосы слева включается в MainActivity.java (файл из этого обновления) — после замены нужно пересобрать приложение']},
  {v:'v22 · Интро и имя героя',d:'9 декабря 2026',t:['Интро при запуске: ночной Киселёвск с северным сиянием, церковью, шахтным копром и поездом, логотип с эффектом и полоса загрузки на ~6 секунд (шуточные статусы вроде «Выгоняем рваных пацанов из гаражей…»). Можно пропустить кнопкой или клавишей Esc/Enter/Пробел','Выбор имени: при первой игре откроется окно «Как тебя зовут?» — можно ввести своё, нажать 🎲 или выбрать из готовых. Имя хранится в сохранении (у каждого слота своё), сменить его можно в главном меню и в паузе (✏)','Персонажи обращаются к тебе по имени: бабушка Нина, Матвей, тётя Люба, Палыч, Шпала и другие. Первая реплика каждого диалога начинается с твоего имени, а слова «милок», «парень», «родной» и «друг» заменяются на него. В сообщениях и сюжетных сценах можно использовать {имя}','Список обновлений теперь открывается в отдельном окне: слева версии, справа крупный читаемый текст. Есть поиск по всем обновлениям, листание стрелками ↑/↓, закрытие по Esc или клику вне окна, а кнопка «↗ В новой вкладке» открывает весь список отдельной страницей. Окно доступно и из паузы','При входе в игру показывается приветствие с твоим именем']},
  {v:'v21 · Навыки и побочные задания',d:'13 декабря 2026',t:['Теперь опыт нужен: за каждый уровень даётся 1 очко навыков. Журнал (J) → 🧬 Навыки. Пять навыков до 5 уровня: Крепкая кожа (−6% урона), Бегун (+5% скорость), Харизма (+6% к заработку), Сообразительность (+10% опыта), Лёгкие (дым Саньки бьёт медленнее)','7 побочных заданий: Зина (ящики газировки), Матвей (сбежавшие птенцы), Влад (грибы на уху), Лиза (посылка Саньке), Артём (ролик у ёлки), Семёныч (обход путей), Санька (потерянный вейп). Задания выдают при разговоре, список — Журнал → 📋 Задания','За задания дают деньги и опыт; нужное место подсвечивается жёлтым кружком, а предметы можно подобрать кнопкой E','Если отказаться от задания, персонаж предложит его снова через пару разговоров']},
  {v:'v20 · Слоты сохранений',d:'12 декабря 2026',t:['Сохранения теперь в слотах: 5 штук. Открыть можно в главном меню (📂 Сохранения) и в паузе. Можно переключаться между слотами, начинать новую игру в пустом слоте и удалять отдельные сохранения','Твой прежний прогресс автоматически стал Сохранением 1','При переключении текущий прогресс сохраняется сам']},
@@ -1459,7 +1463,7 @@ function drawFullMap(){const G=mapGeo(),T=G.T,sc=G.sc,X=G.X,Y=G.Y,fs=Math.round(
   if(ownedHome)dot(garagePt,'#ff9f43',5);for(const c of cops)dot(c,'#4a8bff',4);for(const c of army)dot(c,'#6bbf3a',4);if(!hulk.dead)dot(hulk,'#3fae49',6);
   if(QS.a&&!QS.a.tq)for(const p of QS.a.pts)dot(p,'#ffd23f',6);if(EVT.a)dot(EVT.a.th||EVT.a.p,'#ff4d9d',6)}
  const pu=1+.25*Math.sin(time*6);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(X(pp.x),Y(pp.y),9*pu,0,6.3);g.stroke();dot(pp,'#ff3b30',5);lbl('Ты',X(pp.x),Y(pp.y)-14,12);
- g.restore();g.fillStyle='rgba(20,22,30,.96)';g.fillRect(0,0,VW,40);g.fillStyle='#fff';g.font='700 15px system-ui';g.textAlign='left';g.fillText('🗺 '+(T?'КАРТА · ТАЙГА':'КАРТА · КИСЕЛЁВСК')+'  ·  колесо/кнопки — масштаб, тяни — двигать, M/Esc — закрыть',12,25);
+ g.restore();g.fillStyle='rgba(20,22,30,.96)';g.fillRect(0,0,VW,40);g.fillStyle='#fff';g.font='700 15px system-ui';g.textAlign='left';g.fillText('🗺 '+(T?'КАРТА · ТАЙГА':'КАРТА · КИСЕЛЁВСК')+'  ·  колесо/кнопки — масштаб, тяни — двигать, M/Esc — закрыть',12+SAIL(),25);
  g.textAlign='center';g.font='700 22px system-ui';[['✕',VW-28],['+',VW-68],['−',VW-108]].forEach(([s,x])=>{g.fillStyle='#2e3445';g.fillRect(x-16,4,32,32);g.fillStyle='#fff';g.fillText(s,x,28)})}
 // --- колокола
 function ringBells(){if(IN&&IN.town)return;try{const k=audioKit(),vol=IN?.3:1,t0=k.t0+.1;
@@ -2165,6 +2169,8 @@ addEventListener('keydown',e=>{if(LW_ON){e.stopImmediatePropagation();if(e.key==
   if(t>=END){finish();return}requestAnimationFrame(frame)}
  requestAnimationFrame(frame)})();
 
+const SAIP=document.createElement('div');SAIP.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px)';document.body.appendChild(SAIP);
+function SAIL(){try{return parseFloat(getComputedStyle(SAIP).paddingLeft)||0}catch(e){return 0}}
 let last=performance.now();
 function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;snTick(dt);if(started&&!(mq.matches&&innerHeight>innerWidth))update(dt);draw(dt);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
